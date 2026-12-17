@@ -156,18 +156,27 @@ a[data-galeria] { cursor: zoom-in; display: block; }
 .cronologia a:hover { color: var(--granat); }
 
 /* Vídeos externs */
-.videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 220px)); gap: 20px; align-items: start; }
-.video-card { text-decoration: none; display: flex; flex-direction: column; gap: 10px; color: inherit; }
+.videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 160px)); gap: 16px; align-items: start; }
+.video-card { text-decoration: none; display: flex; flex-direction: column; gap: 8px; color: inherit; }
 .video-card.horitzontal { grid-column: span 2; }
 .video-card.amagat { display: none; }
-.video-thumb { position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; border: 0; padding: 0; cursor: pointer; background: var(--ink) center / cover no-repeat; }
+.video-thumb { position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; border: 0; padding: 0; cursor: pointer; background: var(--ink) center / cover no-repeat; }
 .horitzontal .video-thumb, .horitzontal .video-frame { aspect-ratio: 16 / 9; }
 .video-frame { display: block; width: 100%; aspect-ratio: 9 / 16; border: 0; background: var(--ink); }
-.t-ig .video-frame { aspect-ratio: 9 / 19; }
-.video-play { position: absolute; inset: 0; margin: auto; width: 52px; height: 52px; border-radius: 50%; background: var(--granat); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 18px; padding-left: 4px; }
+.t-ig .video-frame { aspect-ratio: 9 / 18; }
+.video-card:has(.video-frame).vertical { grid-column: span 2; max-width: 240px; }
+.video-play { position: absolute; inset: 0; margin: auto; width: 44px; height: 44px; border-radius: 50%; background: var(--granat); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 15px; padding-left: 3px; }
 .video-thumb:hover .video-play, .video-card:hover .video-play { background: var(--granat-fosc); }
-.video-titol { font-size: 14px; line-height: 1.35; }
-@media (max-width: 640px) { .videos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .video-card.horitzontal { grid-column: span 2; } }
+.video-titol { font-size: 13px; line-height: 1.35; }
+.n-mobil, .nomes-mobil { display: none; }
+@media (max-width: 640px) {
+  .videos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .videos:not(.obert) .video-card.mob-amagat { display: none; }
+  .video-card:has(.video-frame).vertical { grid-column: span 1; max-width: none; }
+  .nomes-mobil { display: block; }
+  .n-mobil { display: inline; } .n-ordinador { display: none; }
+  .videos.obert + .videos-mes-wrap { display: none; }
+}
 
 /* Cartells sencers (sense retallar) quan fan de foto */
 .media.sencera { height: auto; object-fit: initial; background: none; }
