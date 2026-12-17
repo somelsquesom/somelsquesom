@@ -1,6 +1,6 @@
 {
   "titol": "Som els\n*que som.*",
-  "presentacio": "Companyia de teatre amateur de {poblacio}. Des del {anyInici}, {obres} obres i {representacions} representacions. {presentacio}",
+  "presentacio": "Una colla de {poblacio} que des del {anyInici} ens ajuntem per fer teatre: {obres} obres, {representacions} funcions i les mateixes ganes del primer dia.",
   "boto1": {
     "text": "Obres en gira →",
     "enllac": "/en-gira"

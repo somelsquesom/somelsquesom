@@ -43,5 +43,10 @@
   "maximGaleria": 10,
   "veureGaleria": "Veure totes les fotos",
   "mesFotos": "fotos",
-  "galeriaGeneral": "Fotos"
+  "galeriaGeneral": "Fotos",
+  "curiositats": "Curiositats",
+  "mesVideos": "Veure més vídeos",
+  "maximVideos": 4,
+  "video": "vídeo",
+  "videosN": "vídeos"
 }
