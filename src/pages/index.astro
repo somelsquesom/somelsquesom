@@ -28,7 +28,7 @@ const fons = (s: string) => (seccions.indexOf(s) % 2 === 1 ? 'section soft' : 's
 ---
 <Base>
   <section class="wrap" style="padding-top:24px">
-    <Foto src={web.fotoPortada} alt="Escena d'una obra de la companyia" ratio="21/9" />
+    <Foto src={web.fotoPortada} alt="Escena d'una obra de la companyia" ratio="21/9" posicio={web.posicioPortada || 'center 30%'} />
     <div class="hero" style="padding-bottom:96px">
       <h1 class="display" style="font-size:clamp(64px,9vw,112px)" set:html={R(t.titol)} />
       <div style="display:flex;flex-direction:column;gap:24px;max-width:460px">
@@ -74,7 +74,7 @@ const fons = (s: string) => (seccions.indexOf(s) % 2 === 1 ? 'section soft' : 's
               <p class="muted" style="font-size:18px;max-width:520px;margin:0 0 28px" set:html={R(t.companyia.text || web.somTotsITotes)} />
               {t.companyia.enllac && <a href="/companyia">{t.companyia.enllac}</a>}
             </div>
-            <Foto src={web.fotoGrup} alt="Foto de grup de la companyia" ratio="4/3" />
+            <Foto src={web.fotoGrup} alt="Foto de grup de la companyia" sencera />
           </div>
         </section>
       )}

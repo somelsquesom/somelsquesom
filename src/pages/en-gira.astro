@@ -29,18 +29,21 @@ const R = (s?: string) => rich(s, v);
   <section class="section">
     <div class="wrap" style="padding-top:0">
       {obres.length === 0 && <p class="lead" style="padding:48px 0" set:html={R(t.senseObres)} />}
-      {obres.map((o, i) => (
-        <article class="cols" style="gap:48px;padding:48px 0;border-bottom:1px solid var(--line);align-items:center">
-          {(o.data.foto || o.data.cartell) && <a href={`/obres/${o.id}`}><Foto src={o.data.foto ?? o.data.cartell} alt={o.data.titol} portada encaixa={!o.data.foto} /></a>}
-          <div style="display:flex;flex-direction:column;gap:20px">
-            <div class="label accent">{[t.etiqueta, i + 1, t.disponible].filter(Boolean).join(' · ')}</div>
-            <h2 class="display" style="font-size:60px;line-height:1"><a href={`/obres/${o.id}`} style="text-decoration:none">{o.data.titol}</a></h2>
-            <Etiquetes etiquetes={o.data.etiquetes} textPropi={o.data.textPropi} gran />
-            {o.data.resum && <p class="muted" style="font-size:18px;margin:0">{o.data.resum}</p>}
-            <div class="label" style="font-size:14px;display:flex;flex-wrap:wrap;gap:8px 24px">
-              {[o.data.autoria, o.data.durada, o.data.public, o.data.format].filter(Boolean).map((x) => <span>{x}</span>)}
-            </div>
-            {o.data.entradesInfo && <div class="label" style="font-size:14px">{o.data.entradesInfo}</div>}
+      <div class="gira-grid">
+      {obres.map((o) => (
+        <article class="gira-card">
+          {(o.data.foto || o.data.cartell) && <a href={`/obres/${o.id}`} class="gira-img"><Foto src={o.data.foto ?? o.data.cartell} alt={o.data.titol} portada encaixa={!o.data.foto} /></a>}
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div class="label accent">{[t.etiqueta, t.disponible].filter(Boolean).join(' · ')}</div>
+            <h2 class="display" style="font-size:clamp(32px,3.4vw,44px);line-height:1"><a href={`/obres/${o.id}`} style="text-decoration:none">{o.data.titol}</a></h2>
+            <Etiquetes etiquetes={o.data.etiquetes} textPropi={o.data.textPropi} />
+            {o.data.resum && <p class="muted" style="font-size:16px;margin:0">{o.data.resum}</p>}
+            {[o.data.autoria, o.data.durada, o.data.public, o.data.format].some(Boolean) && (
+              <div class="label" style="font-size:13px;display:flex;flex-wrap:wrap;gap:6px 18px">
+                {[o.data.autoria, o.data.durada, o.data.public, o.data.format].filter(Boolean).map((x) => <span>{x}</span>)}
+              </div>
+            )}
+            {o.data.entradesInfo && <div class="label accent" style="font-size:13px">{o.data.entradesInfo}</div>}
             <div class="btns">
               <a href={`/obres/${o.id}`} class="btn">{t.botoVeure}</a>
               {o.data.entrades && <a href={o.data.entrades} class="btn granat" target="_blank" rel="noopener">{t.botoEntrades}</a>}
@@ -49,6 +52,7 @@ const R = (s?: string) => rich(s, v);
           </div>
         </article>
       ))}
+      </div>
     </div>
   </section>
 

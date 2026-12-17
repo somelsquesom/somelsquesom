@@ -12,7 +12,7 @@ const v = variables({}, obres);
 const R = (s?: string) => rich(s, v);
 // La història es construeix sola a partir de les estrenes (de la primera a la darrera).
 const anys = new Map<number, typeof obres>();
-for (const o of [...obres].filter((o) => !o.data.secundaria).reverse()) {
+for (const o of [...obres].filter((o) => !o.data.secundaria && (o.data.foto || o.data.cartell)).reverse()) {
   const a = o.data.estrena.getFullYear();
   anys.set(a, [...(anys.get(a) ?? []), o]);
 }
@@ -32,7 +32,7 @@ const xifresLlista = [[x.anys, t.xifres?.anys], [x.obres, t.xifres?.obres], [x.r
 
   {web.fotoGrup && (
     <section class="wrap">
-      <Foto src={web.fotoGrup} alt="Foto de grup de la companyia" ratio="21/9" />
+      <Foto src={web.fotoGrup} alt="Foto de grup de la companyia" sencera />
     </section>
   )}
 
@@ -107,7 +107,7 @@ const xifresLlista = [[x.anys, t.xifres?.anys], [x.obres, t.xifres?.obres], [x.r
           <h2 class="display" style="margin-bottom:24px" set:html={R(t.somTitol)} />
           <p class="muted" style="font-size:18px;margin:0;max-width:640px" set:html={R(web.somTotsITotes)} />
         </div>
-        <Foto src={web.fotoGrup} alt="Foto de grup" ratio="3/2" />
+        <Foto src={web.fotoGrup} alt="Foto de grup" sencera />
       </div>
       {web.noms.length > 0 && (
         <div style="margin-top:56px;border-top:1px solid var(--line);padding-top:28px">
