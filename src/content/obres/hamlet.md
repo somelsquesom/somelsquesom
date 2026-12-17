@@ -16,6 +16,7 @@ cartell: "/uploads/blog/hamlet-02.jpg"
 galeria:
   - "/uploads/blog/hamlet-01.jpg"
 curiositats: "La primera obra de la Companyia Jove: 14 joves que assajaven des del setembre del 2014.\n\nLes funcions de Bell-lloc van recaptar 2.350 € per a «Tots amb la Laura»."
+direccio: "David Creus"
 ---
 
 Una adaptació de Shakespeare amb tocs còmics. El príncep Hamlet descobreix, de boca del fantasma del seu pare, que el rei va ser assassinat pel seu propi germà, que ara ocupa el tron i s'ha casat amb la reina. Entre dubtes, follia fingida i ganes de venjança, Hamlet posa en marxa un pla que ho capgirarà tot a la cort de Dinamarca.

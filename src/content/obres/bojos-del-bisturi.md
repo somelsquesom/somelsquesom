@@ -4,7 +4,7 @@ estat: "arxiu"
 grup: "Companyia"
 temporada: "2015"
 estrena: "2015-12-19"
-etiquetes: ["Comèdia", "Nadal"]
+etiquetes: ["Comèdia"]
 resum: "Comèdia d'embolics en un hospital la nit de Nadal."
 representacions: 3
 llocs: "Bell-lloc 19 i 20/12/2015, Albatàrrec 03-01-2016"

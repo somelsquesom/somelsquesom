@@ -11,7 +11,7 @@ resum: Tres dones nascudes en continents diferents, unides per un mateix anhel d
 autoria: Versió pròpia de l'obra de Laetitia Colombani
 direccio: David Creus
 durada: '75'
-public: ''
+public: "Tots els públics (poc recomanada per a infants molt petits)"
 format: Sala
 foto: /uploads/instagram/la-trena-ig01.jpg
 galeria: []

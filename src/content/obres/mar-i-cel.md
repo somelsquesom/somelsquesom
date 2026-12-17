@@ -5,7 +5,7 @@ grup: "Companyia"
 temporada: "2012"
 estrena: "2012-12-22"
 estrenaText: "Nadal del 2012"
-etiquetes: ["Drama", "Clàssic", "Solidària"]
+etiquetes: ["Drama", "Clàssic", "Solidària", "Musical"]
 resum: "El primer drama de la companyia, a partir de l'obra d'Àngel Guimerà."
 autoria: "Àngel Guimerà"
 representacions: 12

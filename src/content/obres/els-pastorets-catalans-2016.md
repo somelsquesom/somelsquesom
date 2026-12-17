@@ -4,7 +4,7 @@ estat: "arxiu"
 grup: "Companyia"
 temporada: "2016"
 estrena: "2016-12-17"
-etiquetes: ["Nadal", "Tradicional"]
+etiquetes: ["Nadal", "Tradicional", "Comèdia"]
 representacions: 2
 llocs: "Bell-lloc"
 poblacions: ["Bell-lloc d'Urgell"]

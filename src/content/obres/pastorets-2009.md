@@ -4,7 +4,7 @@ estat: "arxiu"
 grup: "Companyia"
 temporada: "2009"
 estrena: "2009-12-27"
-etiquetes: ["Nadal", "Tradicional"]
+etiquetes: ["Nadal", "Tradicional", "Comèdia"]
 autoria: "Lluís Millà"
 representacions: 3
 llocs: "Bell-lloc 27-12-09; Albatàrrec 02-01-11; Bell-lloc 08-01-11"

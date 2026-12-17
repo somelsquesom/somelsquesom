@@ -5,7 +5,7 @@ grup: "Companyia"
 temporada: "2023"
 estrena: "2023-06-16"
 estrenaText: "juny del 2023"
-textPropi: true
+textPropi: false
 representacions: 7
 llocs: "Bell-lloc (4, Pista de La Cultural), Corbins (Empresa BIOVERT); Bell-lloc (Sala d'Actes de la Incubadora, 2025, escena «de la Comunitat»); Golmés (Casal, 2025, com a «Quina merda!!!»)"
 poblacions: ["Bell-lloc d'Urgell","Corbins","Golmés"]

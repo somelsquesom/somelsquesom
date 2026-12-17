@@ -6,7 +6,7 @@ temporada: "2014"
 estrena: "2014-12-20"
 estrenaText: "2014–2015"
 etiquetes: ["Musical"]
-textPropi: true
+textPropi: false
 resum: "Un espectacle amb cançons del rock català, adaptat a cada poble on el portem."
 representacions: 5
 llocs: "Bell-lloc (2), Mollerussa, Artesa de Lleida i Juneda"

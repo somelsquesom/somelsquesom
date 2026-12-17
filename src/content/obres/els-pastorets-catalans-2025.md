@@ -5,7 +5,7 @@ grup: "Companyia"
 temporada: "2025"
 estrena: "2025-12-20"
 estrenaText: "desembre del 2025"
-etiquetes: ["Nadal", "Tradicional", "Familiar"]
+etiquetes: ["Nadal", "Tradicional", "Familiar", "Comèdia"]
 autoria: "Lluís Millà"
 resum: "Gairebé deu anys després, Els Pastorets de Lluís Millà tornen a Bell-lloc: pastors, dimonis i moltes rialles per començar el Nadal."
 representacions: 3

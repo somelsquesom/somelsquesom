@@ -4,7 +4,7 @@ estat: "arxiu"
 grup: "Companyia Jove"
 temporada: "2013"
 estrena: "2013-12-21"
-etiquetes: ["Musical", "Nadal", "Familiar"]
+etiquetes: ["Musical", "Familiar", "Drama"]
 textPropi: true
 resum: "Adaptació teatral de la pel·lícula Les Choristes, amb nens i nenes cantant en directe."
 autoria: "David Creus, a partir de la pel·lícula Les Choristes"
