@@ -27,6 +27,7 @@ const obres = defineCollection({
     format: opt(),
     foto: opt(),
     galeria: z.array(z.string()).default([]),
+    curiositats: opt(),
     seccionsGaleria: z.array(z.object({ titol: z.string(), fotos: z.array(z.string()).default([]) })).default([]),
     trailer: opt(),
     videos: z.array(z.object({ titol: opt(), enllac: z.string(), imatge: opt() })).default([]),
