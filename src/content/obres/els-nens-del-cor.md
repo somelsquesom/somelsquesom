@@ -19,8 +19,7 @@ galeria:
   - "/uploads/blog/els-nens-del-cor-01.jpg"
   - "/uploads/blog/els-nens-del-cor-02.jpg"
   - "/uploads/blog/els-nens-del-cor-04.jpg"
+curiositats: "La primera creació pròpia de la companyia, escrita i dirigida per David Creus. Hi van participar nens i nenes després de tres mesos d'assaig, i les cançons es cantaven en directe."
 ---
 
-La primera creació pròpia de la companyia: l'adaptació teatral de la pel·lícula *Les Choristes* (*Los chicos del coro*), escrita i dirigida per David Creus.
-
-Hi van participar nens i nenes després de tres mesos d'assaig. Les cançons es cantaven en directe.
+L'any 1949, un professor de música sense feina arriba a un internat per a nois conflictius, on mana la disciplina més dura. Contra el parer del director, decideix formar un cor amb els alumnes, i la música acaba transformant-los a tots. Una adaptació teatral de la pel·lícula *Les Choristes* (*Los chicos del coro*), amb nens i nenes cantant en directe.

@@ -9,7 +9,7 @@ estrenaText: 18 de desembre del 2026
 etiquetes:
   - Musical
 textPropi: false
-resum: ''
+resum: "Un poble gris i obrer veu com la seva rutina salta pels aires quan hi arriba una companyia d'artistes."
 autoria: Versió lliure de «L'alegria que passa», adaptació musical de Dagoll Dagom
 direccio: ''
 durada: ''
@@ -55,3 +55,7 @@ funcions:
 cites: []
 destacada: false
 ---
+
+La nostra versió lliure de *L'alegria que passa*, el musical amb què Dagoll Dagom es va acomiadar dels escenaris a partir del text de Santiago Rusiñol.
+
+En un poble gris, monòton i industrial, l'alcalde —que també és l'amo de l'única fàbrica— contracta un gran espectacle musical. Amb l'arribada dels artistes, res no torna a ser igual: en Joan, el fill de l'alcalde, a punt de casar-se amb la Lina, s'enamora de la Zaira, l'estrella de la companyia, i somia a marxar amb ella ben lluny d'allà. Un musical sobre els somnis, la llibertat i el preu de quedar-se o de marxar.

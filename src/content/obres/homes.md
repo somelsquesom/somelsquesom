@@ -14,3 +14,5 @@ resum: "Lectura dramatitzada pel Dia Internacional de la Dona, dins de la campan
 funcions: [{"data":"16.03.2024","espai":"Sala Multifuncional","poblacio":"Bell-lloc d'Urgell","nota":"20 h"}]
 cartell: "/uploads/instagram/homes-ig01.jpg"
 ---
+
+Lectura dramatitzada a partir de *Homes!*, de T de Teatre. Situacions quotidianes, breus i àcides, per riure i reflexionar sobre com veiem els homes i què vol dir, avui, ser home i ser dona.

@@ -5,7 +5,7 @@ grup: Companyia
 temporada: '2026'
 estrena: 2026-06-19
 estrenaText: '2026'
-etiquetes: []
+etiquetes: ["Drama"]
 textPropi: true
 resum: Tres dones nascudes en continents diferents, unides per un mateix anhel de llibertat.
 autoria: Versió pròpia de l'obra de Laetitia Colombani
@@ -59,3 +59,5 @@ funcions:
 cites: []
 destacada: false
 ---
+
+La nostra versió de la novel·la de Laetitia Colombani. A l'Índia, la Smita vol que la seva filla tingui una vida millor que la seva. A Sicília, la Giulia descobreix que el taller familiar és a punt d'enfonsar-se. Al Canadà, la Sarah, una advocada d'èxit, rep una notícia que li capgira la vida. Tres dones que no es coneixen, unides per un fil invisible i per una mateixa lluita per la llibertat.

@@ -32,4 +32,4 @@ galeria:
   - "/uploads/blog/especialitat-en-homes-18.jpg"
 ---
 
-Una comèdia plena de sorpreses i rialles. Entrades a 6 € (adults) i 3 € (de 5 a 11 anys).
+Una comèdia plena de sorpreses i rialles.
