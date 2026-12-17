@@ -40,7 +40,7 @@ const R = (s?: string) => rich(s, v);
             {o.data.resum && <p class="muted" style="font-size:16px;margin:0">{o.data.resum}</p>}
             {[o.data.autoria, o.data.durada, o.data.public, o.data.format].some(Boolean) && (
               <div class="label" style="font-size:13px;display:flex;flex-wrap:wrap;gap:6px 18px">
-                {[o.data.autoria, o.data.durada, o.data.public, o.data.format].filter(Boolean).map((x) => <span>{x}</span>)}
+                {[o.data.autoria, o.data.durada && (/^\d+$/.test(o.data.durada.trim()) ? `${o.data.durada} min` : o.data.durada), o.data.public, o.data.format].filter(Boolean).map((x) => <span>{x}</span>)}
               </div>
             )}
             {o.data.entradesInfo && <div class="label accent" style="font-size:13px">{o.data.entradesInfo}</div>}
