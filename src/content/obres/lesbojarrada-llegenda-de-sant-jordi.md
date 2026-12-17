@@ -10,4 +10,5 @@ textPropi: true
 representacions: 2
 llocs: "Bell-lloc (Escola i Parc Municipal)"
 poblacions: ["Bell-lloc d'Urgell"]
+secundaria: true
 ---

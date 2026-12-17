@@ -9,4 +9,5 @@ etiquetes: ["Nadal", "Infantil"]
 representacions: 1
 llocs: "Bell-lloc"
 poblacions: ["Bell-lloc d'Urgell"]
+secundaria: true
 ---

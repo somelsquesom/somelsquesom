@@ -9,4 +9,5 @@ textPropi: true
 representacions: 1
 llocs: "Bell-lloc"
 poblacions: ["Bell-lloc d'Urgell"]
+secundaria: true
 ---

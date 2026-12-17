@@ -10,4 +10,5 @@ textPropi: true
 representacions: 3
 llocs: "Bell-lloc (2) i Anglesola"
 poblacions: ["Bell-lloc d'Urgell", "Anglesola"]
+secundaria: true
 ---

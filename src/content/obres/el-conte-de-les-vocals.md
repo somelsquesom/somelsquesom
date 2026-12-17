@@ -9,4 +9,5 @@ etiquetes: ["Infantil"]
 representacions: 1
 llocs: "Bell-lloc Vailets"
 poblacions: ["Bell-lloc d'Urgell"]
+secundaria: true
 ---
