@@ -9,7 +9,7 @@ import web from '../../data/web.json';
 import engira from '../../data/textos/engira.json';
 import arxiu from '../../data/textos/arxiu.json';
 import t from '../../data/textos/obra.json';
-import { embedVideo, formatMesAny, perEstrena, repDe, de, rich, variables } from '../../lib/util';
+import { embedVideo, formatMesAny, perEstrena, repDe, de, rich, variables, md } from '../../lib/util';
 
 export async function getStaticPaths() {
   const obres = await getCollection('obres');
@@ -123,15 +123,6 @@ const descarregues = [
     </section>
   )}
 
-  {d.videos.length > 0 && (
-    <section class="section">
-      <div class="wrap">
-        <div class="section-head"><span class="accent">{t.videos}</span></div>
-        <Videos videos={d.videos} text={t.veureVideo} />
-      </div>
-    </section>
-  )}
-
   {fotosFitxa.length > 0 && (
     <section class="section">
       <div class="wrap">
@@ -140,6 +131,15 @@ const descarregues = [
           {fotosFitxa.map((src, n) => <a href={src} data-galeria="obra"><Foto src={src} alt={`${d.titol}, foto ${n + 1}`} ratio="4/3" /></a>)}
         </div>
         {hiHaMes && <div style="margin-top:28px"><a href={`/obres/${obra.id}/galeria`} class="btn ghost">+ {t.mesFotos ?? 'fotos'} ({totesFotos.length - fotosFitxa.length})</a></div>}
+      </div>
+    </section>
+  )}
+
+  {d.videos.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head"><span class="accent">{t.videos}</span><span>{d.videos.length} {d.videos.length === 1 ? (t.video ?? 'vídeo') : (t.videosN ?? 'vídeos')}</span></div>
+        <Videos videos={d.videos} maxim={Number(t.maximVideos) || 4} mes={t.mesVideos ?? 'Veure més vídeos'} />
       </div>
     </section>
   )}
@@ -169,6 +169,15 @@ const descarregues = [
             </div>
           )}
         </div>
+      </div>
+    </section>
+  )}
+
+  {d.curiositats && (
+    <section class="section soft">
+      <div class="wrap cols">
+        <div class="label accent">{t.curiositats ?? 'Curiositats'}</div>
+        <div class="prose" set:html={md(d.curiositats)} />
       </div>
     </section>
   )}
