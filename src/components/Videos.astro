@@ -57,24 +57,36 @@ const id = `v${Math.random().toString(36).slice(2, 8)}`;
 <script>
   if (!(window as any).__videos) {
     (window as any).__videos = true;
+    const tanca = (excepte?: Element | null) =>
+      document.querySelectorAll('.video-card.reproduint').forEach((c) => {
+        if (c === excepte) return;
+        c.querySelector('.video-frame')?.remove();
+        c.classList.remove('reproduint');
+      });
     document.addEventListener('click', (e) => {
       const el = e.target as HTMLElement;
       const b = el.closest<HTMLButtonElement>('.video-thumb[data-embed]');
       if (b) {
+        const card = b.closest('.video-card')!;
+        tanca(card);
+        if (card.classList.contains('reproduint')) return;
         const f = document.createElement('iframe');
         f.src = b.dataset.embed!;
         f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
         f.allowFullscreen = true;
-        f.loading = 'lazy';
         f.className = 'video-frame';
-        b.replaceWith(f);
+        b.after(f);
+        card.classList.add('reproduint');
         return;
       }
       const m = el.closest<HTMLButtonElement>('.videos-mes');
       if (m) {
         const c = document.getElementById(m.dataset.per!); c?.classList.add('obert'); c?.querySelectorAll('.amagat').forEach((x) => x.classList.remove('amagat'));
         m.parentElement?.remove();
+        return;
       }
+      // Clic fora d'un vídeo: es tanquen i tornen a ser petits
+      if (!el.closest('.video-card.reproduint')) tanca();
     });
   }
 </script>
