@@ -9,6 +9,7 @@ interface Props {
   mes?: string;
 }
 const { videos = [], maxim = 4, mes = 'Veure més vídeos' } = Astro.props;
+const maximMobil = 2;
 
 function info(url: string) {
   const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/);
@@ -31,7 +32,7 @@ const id = `v${Math.random().toString(36).slice(2, 8)}`;
   <div class="videos" id={id}>
     {llista.map((v, n) => {
       const img = v.imatge || v.thumb;
-      const cls = ['video-card', v.vertical ? 'vertical' : 'horitzontal', `t-${v.tipus}`, n >= maxim ? 'amagat' : ''].join(' ');
+      const cls = ['video-card', v.vertical ? 'vertical' : 'horitzontal', `t-${v.tipus}`, n >= maxim ? 'amagat' : '', n >= maximMobil ? 'mob-amagat' : ''].join(' ');
       return v.embed ? (
         <div class={cls}>
           <button type="button" class="video-thumb" data-embed={v.embed} aria-label={`Reproduir: ${v.titol ?? 'vídeo'}`} style={img ? `background-image:url('${img}')` : undefined}>
@@ -48,8 +49,10 @@ const id = `v${Math.random().toString(36).slice(2, 8)}`;
     })}
   </div>
 )}
-{llista.length > maxim && (
-  <div style="margin-top:24px"><button type="button" class="btn ghost videos-mes" data-per={id}>+ {mes} ({llista.length - maxim})</button></div>
+{llista.length > maximMobil && (
+  <div class:list={['videos-mes-wrap', { 'nomes-mobil': llista.length <= maxim }]} style="margin-top:24px">
+    <button type="button" class="btn ghost videos-mes" data-per={id}>+ {mes} <span class="n-ordinador">({llista.length - maxim})</span><span class="n-mobil">({llista.length - maximMobil})</span></button>
+  </div>
 )}
 <script>
   if (!(window as any).__videos) {
@@ -69,7 +72,7 @@ const id = `v${Math.random().toString(36).slice(2, 8)}`;
       }
       const m = el.closest<HTMLButtonElement>('.videos-mes');
       if (m) {
-        document.getElementById(m.dataset.per!)?.querySelectorAll('.amagat').forEach((x) => x.classList.remove('amagat'));
+        const c = document.getElementById(m.dataset.per!); c?.classList.add('obert'); c?.querySelectorAll('.amagat').forEach((x) => x.classList.remove('amagat'));
         m.parentElement?.remove();
       }
     });
