@@ -73,3 +73,18 @@ export function rich(text: string | undefined, vars: Record<string, string | num
     .replace(/\*([^*]+)\*/g, '<em>$1</em>')
     .replace(/\n/g, '<br />');
 }
+
+// Markdown senzill per a camps de text del gestor (paràgrafs, *cursiva*, **negreta**, [enllaços](url) i llistes amb guió).
+export function md(text?: string): string {
+  if (!text) return '';
+  const esc = (x: string) => x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const inline = (x: string) => esc(x)
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g, '<em>$1</em>')
+    .replace(/\[([^\]]+)\]\((https?:[^)\s]+|\/[^)\s]*)\)/g, '<a href="$2">$1</a>');
+  return text.trim().split(/\n\s*\n/).map((b) => {
+    const l = b.split('\n');
+    if (l.every((x) => /^\s*[-*] /.test(x))) return `<ul>${l.map((x) => `<li>${inline(x.replace(/^\s*[-*] /, ''))}</li>`).join('')}</ul>`;
+    return `<p>${inline(l.join(' '))}</p>`;
+  }).join('');
+}
