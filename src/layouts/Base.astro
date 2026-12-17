@@ -98,7 +98,7 @@ const seccioObra = Astro.props.seccio;
         <div>
           <div class="label">{peu.xarxes}</div>
           <div class="social">
-            {!web.instagram && !web.tiktok && !web.facebook && <span class="label">{peu.senseXarxes}</span>}
+            {!web.instagram && !web.tiktok && !web.facebook && !web.youtube && <span class="label">{peu.senseXarxes}</span>}
             {web.instagram && (
               <a href={`https://www.instagram.com/${web.instagram.replace('@', '')}`} rel="me" aria-label="Instagram" title={`Instagram @${web.instagram.replace('@', '')}`}>
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" /></svg>
@@ -112,6 +112,11 @@ const seccioObra = Astro.props.seccio;
             {web.facebook && (
               <a href={web.facebook} rel="me" aria-label="Facebook" title="Facebook">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z" /></svg>
+              </a>
+            )}
+            {web.youtube && (
+              <a href={web.youtube.startsWith('http') ? web.youtube : `https://www.youtube.com/@${web.youtube.replace('@', '')}`} rel="me" aria-label="YouTube" title="YouTube">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" /><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" /></svg>
               </a>
             )}
           </div>
