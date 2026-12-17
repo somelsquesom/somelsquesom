@@ -22,6 +22,7 @@ galeria:
   - "/uploads/blog/el-trampos-entrampat-09.jpg"
   - "/uploads/blog/el-trampos-entrampat-10.jpg"
 curiositats: "La primera obra que va fer SOM ELS QUE SOM, el maig del 2009."
+direccio: "David Creus"
 ---
 
 

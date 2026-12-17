@@ -14,4 +14,5 @@ funcions: [{"data":"21.12.2024","espai":"La Cultural","poblacio":"Bell-lloc d'Ur
 foto: "/uploads/fotos/boscos-01.jpg"
 cartell: "/uploads/instagram/boscos-endins-ig01.jpg"
 galeria: ["/uploads/fotos/boscos-01.jpg","/uploads/fotos/boscos-02.jpg","/uploads/fotos/boscos-03.jpg","/uploads/fotos/boscos-04.jpg","/uploads/fotos/boscos-05.jpg","/uploads/fotos/boscos-06.jpg","/uploads/fotos/boscos-07.jpg","/uploads/fotos/boscos-08.jpg","/uploads/fotos/boscos-09.jpg","/uploads/fotos/boscos-10.jpg","/uploads/fotos/boscos-11.jpg","/uploads/fotos/boscos-12.jpg","/uploads/fotos/boscos-13.jpg","/uploads/fotos/boscos-14.jpg","/uploads/fotos/boscos-15.jpg","/uploads/fotos/boscos-16.jpg","/uploads/fotos/boscos-17.jpg","/uploads/fotos/boscos-18.jpg","/uploads/fotos/boscos-19.jpg","/uploads/fotos/boscos-20.jpg","/uploads/fotos/boscos-21.jpg","/uploads/fotos/boscos-22.jpg","/uploads/fotos/boscos-23.jpg","/uploads/fotos/boscos-24.jpg","/uploads/fotos/boscos-25.jpg"]
+direccio: "David Creus"
 ---

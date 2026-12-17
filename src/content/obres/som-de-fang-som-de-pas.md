@@ -11,7 +11,7 @@ etiquetes:
 textPropi: false
 resum: "Un poble gris i obrer veu com la seva rutina salta pels aires quan hi arriba una companyia d'artistes."
 autoria: Versió lliure de «L'alegria que passa», adaptació musical de Dagoll Dagom
-direccio: ''
+direccio: "David Creus"
 durada: ''
 public: ''
 format: ''
