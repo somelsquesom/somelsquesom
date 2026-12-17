@@ -156,12 +156,18 @@ a[data-galeria] { cursor: zoom-in; display: block; }
 .cronologia a:hover { color: var(--granat); }
 
 /* Vídeos externs */
-.videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 20px; }
-.video-card { text-decoration: none; display: flex; flex-direction: column; gap: 10px; }
-.video-thumb { position: relative; display: block; aspect-ratio: 4 / 5; background: var(--ink) center / cover no-repeat; }
-.video-play { position: absolute; inset: 0; margin: auto; width: 64px; height: 64px; border-radius: 50%; background: var(--granat); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 22px; padding-left: 4px; }
-.video-card:hover .video-play { background: var(--granat-fosc); }
-.video-text { display: flex; flex-direction: column; gap: 2px; }
+.videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 220px)); gap: 20px; align-items: start; }
+.video-card { text-decoration: none; display: flex; flex-direction: column; gap: 10px; color: inherit; }
+.video-card.horitzontal { grid-column: span 2; }
+.video-card.amagat { display: none; }
+.video-thumb { position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; border: 0; padding: 0; cursor: pointer; background: var(--ink) center / cover no-repeat; }
+.horitzontal .video-thumb, .horitzontal .video-frame { aspect-ratio: 16 / 9; }
+.video-frame { display: block; width: 100%; aspect-ratio: 9 / 16; border: 0; background: var(--ink); }
+.t-ig .video-frame { aspect-ratio: 9 / 19; }
+.video-play { position: absolute; inset: 0; margin: auto; width: 52px; height: 52px; border-radius: 50%; background: var(--granat); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 18px; padding-left: 4px; }
+.video-thumb:hover .video-play, .video-card:hover .video-play { background: var(--granat-fosc); }
+.video-titol { font-size: 14px; line-height: 1.35; }
+@media (max-width: 640px) { .videos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .video-card.horitzontal { grid-column: span 2; } }
 
 /* Cartells sencers (sense retallar) quan fan de foto */
 .media.sencera { height: auto; object-fit: initial; background: none; }
@@ -294,3 +300,8 @@ a[data-galeria] { cursor: zoom-in; display: block; }
   .altres.rows > div[style] { display: flex !important; flex-direction: column; gap: 2px; }
   .altres.rows > div[style] > span:last-child { text-align: left !important; }
 }
+
+/* En gira: targetes en graella, dues per fila a l'ordinador */
+.gira-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr)); gap: 40px 48px; padding: 40px 0 24px; }
+.gira-card { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; align-items: start; padding-bottom: 40px; border-bottom: 1px solid var(--line); }
+@media (max-width: 640px) { .gira-card { grid-template-columns: 120px minmax(0, 1fr); gap: 16px; } }
