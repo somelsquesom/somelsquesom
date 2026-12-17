@@ -49,7 +49,8 @@ collections:
         required: false
       - { name: textPropi, label: "L'hem escrit o reescrit nosaltres", widget: boolean, default: false, required: false }
       - { name: resum, label: "Resum d'una o dues línies", widget: text, required: false }
-      - { name: body, label: "Sinopsi i text llarg", widget: markdown, required: false }
+      - { name: body, label: "Sinopsi (De què va)", widget: markdown, required: false }
+      - { name: curiositats, label: "Curiositats (recaptació, premsa, anècdotes...). Si és buit, no surt", widget: markdown, required: false }
       - { name: autoria, label: Autoria, widget: string, required: false }
       - { name: direccio, label: Direcció, widget: string, required: false }
       - { name: durada, label: "Durada (p. ex. 75 min)", widget: string, required: false }
@@ -1096,10 +1097,12 @@ collections:
           - { name: instagram, label: "Instagram (només l'usuari, sense @)", widget: string, required: false }
           - { name: tiktok, label: "TikTok (només l'usuari, sense @)", widget: string, required: false }
           - { name: facebook, label: Facebook (enllaç), widget: string, required: false }
+          - { name: youtube, label: "YouTube (enllaç del canal)", widget: string, required: false }
           - { name: formulari, label: "Adreça del formulari (Formspree...). Buit = s'obre el correu", widget: string, required: false }
           - { name: clauWeb3forms, label: "Clau de Web3Forms (Access Key) per al formulari de contractació. Si hi és, el formulari envia amb Web3Forms", widget: string, required: false }
           - { name: dossiersGenerals, label: Tots els dossiers (ZIP), widget: file, required: false }
           - { name: fotoPortada, label: Foto de portada, widget: image, required: false }
+          - { name: posicioPortada, label: "Foto de portada: quina part es veu si es retalla", widget: select, required: false, options: [{ label: "A dalt", value: "center top" }, { label: "Una mica per sobre del centre", value: "center 30%" }, { label: "Centre", value: "center" }, { label: "A baix", value: "center bottom" }] }
           - { name: fotoGrup, label: Foto de grup, widget: image, required: false }
           - name: preguntes
             label: Preguntes freqüents (Contractació)
