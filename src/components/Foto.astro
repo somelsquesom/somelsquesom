@@ -11,10 +11,11 @@ interface Props {
   sencera?: boolean;
   portada?: boolean;
   encaixa?: boolean;
+  posicio?: string;
 }
-const { src, alt = '', ratio = '4/3', sencera = false, portada = false, encaixa = false } = Astro.props;
+const { src, alt = '', ratio = '4/3', sencera = false, portada = false, encaixa = false, posicio } = Astro.props;
 const format = portada ? (estil as Record<string, string>).formatFotos || '4/5' : ratio;
 ---
 {src && (sencera
   ? <img class="media sencera" src={src} alt={alt} loading="lazy" />
-  : <img class:list={['media', { encaixa }]} src={src} alt={alt} loading="lazy" style={`aspect-ratio:${format}`} />)}
+  : <img class:list={['media', { encaixa }]} src={src} alt={alt} loading="lazy" style={`aspect-ratio:${format}${posicio ? `;object-position:${posicio}` : ''}`} />)}

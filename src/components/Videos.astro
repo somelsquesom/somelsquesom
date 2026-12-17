@@ -1,20 +1,77 @@
 ---
-// Vídeos externs (reels d'Instagram, TikTok, YouTube...): una miniatura que porta al vídeo original.
+// Vídeos (YouTube, Instagram, TikTok, Vimeo): es veuen aquí mateix. Primer surt la miniatura;
+// en clicar-hi, el vídeo es carrega i es reprodueix dins la pàgina.
+// Si n'hi ha més de «maxim», la resta s'amaguen darrere el botó «Veure més vídeos».
 interface Props {
   videos: { titol?: string; enllac: string; imatge?: string }[];
   text?: string;
+  maxim?: number;
+  mes?: string;
 }
-const { videos = [], text = 'Veure el vídeo ↗' } = Astro.props;
+const { videos = [], maxim = 4, mes = 'Veure més vídeos' } = Astro.props;
+
+function info(url: string) {
+  const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/);
+  if (yt) {
+    const vertical = /shorts\//.test(url);
+    return { embed: `https://www.youtube-nocookie.com/embed/${yt[1]}?autoplay=1&playsinline=1&rel=0`, thumb: `https://i.ytimg.com/vi/${yt[1]}/hqdefault.jpg`, vertical, tipus: 'yt' };
+  }
+  const ig = url.match(/instagram\.com\/(?:[\w.]+\/)?(reel|reels|p|tv)\/([\w-]+)/);
+  if (ig) return { embed: `https://www.instagram.com/${ig[1] === 'p' ? 'p' : 'reel'}/${ig[2]}/embed/`, thumb: undefined, vertical: true, tipus: 'ig' };
+  const tt = url.match(/tiktok\.com\/.*video\/(\d+)/);
+  if (tt) return { embed: `https://www.tiktok.com/embed/v2/${tt[1]}`, thumb: undefined, vertical: true, tipus: 'tt' };
+  const vm = url.match(/vimeo\.com\/(\d+)/);
+  if (vm) return { embed: `https://player.vimeo.com/video/${vm[1]}?autoplay=1`, thumb: undefined, vertical: false, tipus: 'vm' };
+  return { embed: undefined, thumb: undefined, vertical: true, tipus: 'link' };
+}
+const llista = videos.map((v) => ({ ...v, ...info(v.enllac) }));
+const id = `v${Math.random().toString(36).slice(2, 8)}`;
 ---
-{videos.length > 0 && (
-  <div class="videos">
-    {videos.map((v) => (
-      <a href={v.enllac} target="_blank" rel="noopener" class="video-card">
-        <span class="video-thumb" style={v.imatge ? `background-image:url('${v.imatge}')` : undefined}>
-          <span class="video-play" aria-hidden="true">▶</span>
-        </span>
-        <span class="video-text">{v.titol && <strong>{v.titol}</strong>}<span class="label">{text}</span></span>
-      </a>
-    ))}
+{llista.length > 0 && (
+  <div class="videos" id={id}>
+    {llista.map((v, n) => {
+      const img = v.imatge || v.thumb;
+      const cls = ['video-card', v.vertical ? 'vertical' : 'horitzontal', `t-${v.tipus}`, n >= maxim ? 'amagat' : ''].join(' ');
+      return v.embed ? (
+        <div class={cls}>
+          <button type="button" class="video-thumb" data-embed={v.embed} aria-label={`Reproduir: ${v.titol ?? 'vídeo'}`} style={img ? `background-image:url('${img}')` : undefined}>
+            <span class="video-play" aria-hidden="true">▶</span>
+          </button>
+          {v.titol && <span class="video-titol">{v.titol}</span>}
+        </div>
+      ) : (
+        <a class={cls} href={v.enllac} target="_blank" rel="noopener">
+          <span class="video-thumb" style={img ? `background-image:url('${img}')` : undefined}><span class="video-play" aria-hidden="true">▶</span></span>
+          {v.titol && <span class="video-titol">{v.titol}</span>}
+        </a>
+      );
+    })}
   </div>
 )}
+{llista.length > maxim && (
+  <div style="margin-top:24px"><button type="button" class="btn ghost videos-mes" data-per={id}>+ {mes} ({llista.length - maxim})</button></div>
+)}
+<script>
+  if (!(window as any).__videos) {
+    (window as any).__videos = true;
+    document.addEventListener('click', (e) => {
+      const el = e.target as HTMLElement;
+      const b = el.closest<HTMLButtonElement>('.video-thumb[data-embed]');
+      if (b) {
+        const f = document.createElement('iframe');
+        f.src = b.dataset.embed!;
+        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        f.allowFullscreen = true;
+        f.loading = 'lazy';
+        f.className = 'video-frame';
+        b.replaceWith(f);
+        return;
+      }
+      const m = el.closest<HTMLButtonElement>('.videos-mes');
+      if (m) {
+        document.getElementById(m.dataset.per!)?.querySelectorAll('.amagat').forEach((x) => x.classList.remove('amagat'));
+        m.parentElement?.remove();
+      }
+    });
+  }
+</script>
