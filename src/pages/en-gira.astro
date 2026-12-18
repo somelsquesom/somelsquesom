@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import Foto from '../components/Foto.astro';
 import IconaBaixar from '../components/IconaBaixar.astro';
 import Etiquetes from '../components/Etiquetes.astro';
+import PlaAEscena from '../components/PlaAEscena.astro';
 import web from '../data/web.json';
 import t from '../data/textos/engira.json';
 import { perEstrena, rich, variables } from '../lib/util';
@@ -44,6 +45,7 @@ const R = (s?: string) => rich(s, v);
               </div>
             )}
             {o.data.entradesInfo && <div class="label accent" style="font-size:13px">{o.data.entradesInfo}</div>}
+            {o.data.plaAEscena && <PlaAEscena petit />}
             <div class="btns">
               <a href={`/obres/${o.id}`} class="btn">{t.botoVeure}</a>
               {o.data.entrades && <a href={o.data.entrades} class="btn granat" target="_blank" rel="noopener">{t.botoEntrades}</a>}
