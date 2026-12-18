@@ -16,7 +16,7 @@ const d = noticia.data;
 const { Content } = await render(noticia);
 const mes = (await getCollection('noticies')).sort(perData).filter((n) => n.id !== noticia.id).slice(0, 3);
 ---
-<Base title={d.titol} description={d.entradeta}>
+<Base title={d.titol} description={d.entradeta} imatge={d.foto}>
   <article>
     <div class="narrow" style="padding-top:32px;padding-bottom:40px">
       <div class="label" style="margin-bottom:32px"><a href="/noticies" style="color:var(--grey)">{t.etiqueta}</a></div>
