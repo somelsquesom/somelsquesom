@@ -315,3 +315,14 @@ a[data-galeria] { cursor: zoom-in; display: block; }
 .gira-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr)); gap: 40px 48px; padding: 40px 0 24px; }
 .gira-card { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; align-items: start; padding-bottom: 40px; border-bottom: 1px solid var(--line); }
 @media (max-width: 640px) { .gira-card { grid-template-columns: 120px minmax(0, 1fr); gap: 16px; } }
+
+/* Segell El Pla a Escena */
+.segell { display: flex; align-items: center; gap: 14px; padding: 12px 16px; border: 1px solid var(--line); text-decoration: none; color: inherit; max-width: 460px; }
+.segell:hover { border-color: var(--granat); }
+.segell img { height: 48px; width: auto; flex: none; }
+.segell-nom { font-family: var(--serif, serif); font-size: 20px; color: var(--granat); white-space: nowrap; flex: none; }
+.segell-text { font-size: 13px; line-height: 1.4; color: var(--grey); }
+.segell.petit { padding: 8px 12px; gap: 10px; }
+.segell.petit img { height: 34px; }
+.segell.petit .segell-nom { font-size: 16px; }
+.segell.petit .segell-text { font-size: 12px; }
