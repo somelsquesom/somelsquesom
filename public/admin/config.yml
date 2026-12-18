@@ -81,6 +81,7 @@ collections:
       - { name: entrades, label: "Comprar entrades: enllaç (si és buit, el botó no surt)", widget: string, required: false }
       - { name: entradesInfo, label: "Entrades: text informatiu (p. ex. «Entrades disponibles a partir del 5 de desembre a les 10 h · 8 €»)", widget: string, required: false }
       - { name: dossier, label: Dossier de venda (PDF), widget: file, required: false }
+      - { name: plaAEscena, label: "Inclosa a El Pla a Escena (mostra el logo)", widget: boolean, default: false, required: false }
       - { name: rider, label: Rider tècnic (PDF), widget: file, required: false }
       - { name: cartell, label: Cartell, widget: image, required: false }
       - { name: flyer, label: Flyer, widget: image, required: false }
@@ -1104,6 +1105,14 @@ collections:
           - { name: fotoPortada, label: Foto de portada, widget: image, required: false }
           - { name: posicioPortada, label: "Foto de portada: quina part es veu si es retalla", widget: select, required: false, options: [{ label: "A dalt", value: "center top" }, { label: "Una mica per sobre del centre", value: "center 30%" }, { label: "Centre", value: "center" }, { label: "A baix", value: "center bottom" }] }
           - { name: fotoGrup, label: Foto de grup, widget: image, required: false }
+          - name: plaAEscena
+            label: El Pla a Escena
+            widget: object
+            required: false
+            fields:
+              - { name: logo, label: Logo, widget: image, required: false }
+              - { name: text, label: Text, widget: string, required: false }
+              - { name: enllac, label: Enllaç, widget: string, required: false }
           - name: preguntes
             label: Preguntes freqüents (Contractació)
             label_singular: pregunta
