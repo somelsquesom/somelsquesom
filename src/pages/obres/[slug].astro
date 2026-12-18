@@ -45,7 +45,7 @@ const descarregues = [
   { t: t.docFotos, f: d.fotosPremsa },
 ].filter((x) => x.f);
 ---
-<Base title={d.titol} description={d.resum} seccio={enGira ? '/en-gira' : '/arxiu'}>
+<Base title={d.titol} description={d.resum} imatge={d.foto ?? d.cartell} seccio={enGira ? '/en-gira' : '/arxiu'}>
   <section class="wrap" style="padding-top:16px">
     <div class="label" style="margin-bottom:20px">
       {enGira ? <a href="/en-gira" style="color:var(--grey)">{engira.etiqueta}</a> : <a href="/arxiu" style="color:var(--grey)">{arxiu.titolPestanya}</a>}
