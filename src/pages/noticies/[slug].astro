@@ -26,7 +26,7 @@ const mes = (await getCollection('noticies')).sort(perData).filter((n) => n.id !
     </div>
     {d.foto && (
       <figure class="wrap" style="margin-top:0;margin-bottom:0">
-        <Foto src={d.foto} alt={d.peuFoto ?? d.titol} ratio="21/9" />
+        <Foto src={d.foto} alt={d.peuFoto ?? d.titol} heroi />
         {d.peuFoto && <figcaption class="label" style="margin-top:10px">{d.peuFoto}</figcaption>}
       </figure>
     )}
