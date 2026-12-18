@@ -30,7 +30,7 @@ galeria:
   - "/uploads/blog/pastorets-2009-16.jpg"
   - "/uploads/blog/pastorets-2009-17.jpg"
 videos: [{"titol": "Pastorets · Ball de dimonis", "enllac": "https://www.youtube.com/watch?v=UpkGsyyI_a8", "imatge": "https://i.ytimg.com/vi/UpkGsyyI_a8/hqdefault.jpg"}]
-direccio: "David Creus"
+direccio: "Mercè Batlle"
 ---
 
 Els pastorets de Lluís Millà, amb membres nous a la companyia. Pastors empaitats per dimonis i, al final, l'arribada dels Reis d'Orient a adorar el Nen, una escena que no es feia gaire a Bell-lloc.

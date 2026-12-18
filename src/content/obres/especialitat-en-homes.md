@@ -30,7 +30,7 @@ galeria:
   - "/uploads/blog/especialitat-en-homes-16.jpg"
   - "/uploads/blog/especialitat-en-homes-17.jpg"
   - "/uploads/blog/especialitat-en-homes-18.jpg"
-direccio: "David Creus"
+direccio: "Mercè Batlle"
 ---
 
 Una comèdia plena de sorpreses i rialles.
