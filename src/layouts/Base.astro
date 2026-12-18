@@ -10,12 +10,14 @@ interface Props {
   title?: string;
   description?: string;
   seccio?: string;
+  imatge?: string;
 }
 const w = web as Record<string, any>;
-const { title, description = w.descripcioWeb || web.presentacio } = Astro.props;
+const { title, description = w.descripcioWeb || web.presentacio, imatge: imatgePagina } = Astro.props;
 const fullTitle = title ? `${title} · ${web.nom}` : w.titolWeb || `${web.nom} · Teatre amateur de ${web.poblacio}`;
-// Imatge que surt quan es comparteix l'enllaç (WhatsApp, xarxes...)
-const imatge = new URL(w.imatgeCompartir || w.fotoPortada || w.logo || '/favicon.svg', Astro.site ?? Astro.url).href;
+// Imatge que surt quan es comparteix l'enllaç (WhatsApp, xarxes...): la de la pàgina (foto o cartell de l'obra, foto de la notícia)
+// i, si no en té, la imatge triada al gestor o el logo.
+const imatge = new URL(imatgePagina || w.imatgeCompartir || '/uploads/compartir-logo.png', Astro.site ?? Astro.url).href;
 const vars = variables();
 const ruta = Astro.url.pathname.replace(/\/$/, '') || '/';
 const actiu = (enllac: string) => enllac !== '/' && (ruta === enllac.replace(/\/$/, '') || ruta.startsWith(enllac.replace(/\/$/, '') + '/'));
