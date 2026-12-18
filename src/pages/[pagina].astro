@@ -23,7 +23,7 @@ const R = (s?: string) => rich(s, variables());
     </div>
     {d.entradeta && <p class="lead" set:html={R(d.entradeta)} />}
   </section>
-  {d.foto && <section class="wrap"><Foto src={d.foto} alt={d.titol} ratio="21/9" /></section>}
+  {d.foto && <section class="wrap"><Foto src={d.foto} alt={d.titol} heroi /></section>}
   {pagina.body?.trim() && <section class="narrow prose" style="padding-top:56px;padding-bottom:48px"><Content /></section>}
   {d.galeria.length > 0 && (
     <section class="wrap" style="padding-bottom:64px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px">
