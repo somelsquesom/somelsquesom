@@ -3,6 +3,7 @@
 // portada: fa servir el format de foto triat al gestor (Textos i aparença → Colors i aparença).
 // encaixa: la imatge (un cartell) es veu sencera dins d'aquest mateix format, sense retallar.
 // sencera: la imatge es veu amb el seu format original.
+// heroi: foto gran de capçalera; es veu SENCERA (mai es tallen caps) i els costats s'omplen amb la mateixa foto difuminada.
 import estil from '../data/textos/estil.json';
 interface Props {
   src?: string;
@@ -12,10 +13,23 @@ interface Props {
   portada?: boolean;
   encaixa?: boolean;
   posicio?: string;
+  heroi?: boolean;
 }
-const { src, alt = '', ratio = '4/3', sencera = false, portada = false, encaixa = false, posicio } = Astro.props;
+const { src, alt = '', ratio = '4/3', sencera = false, portada = false, encaixa = false, posicio, heroi = false } = Astro.props;
 const format = portada ? (estil as Record<string, string>).formatFotos || '4/5' : ratio;
 ---
-{src && (sencera
+{src && heroi && (
+  <div class="foto-heroi" style={`--fons:url("${src}")`}>
+    <img src={src} alt={alt} />
+  </div>
+)}
+{src && !heroi && (sencera
   ? <img class="media sencera" src={src} alt={alt} loading="lazy" />
   : <img class:list={['media', { encaixa }]} src={src} alt={alt} loading="lazy" style={`aspect-ratio:${format}${posicio ? `;object-position:${posicio}` : ''}`} />)}
+
+<style>
+  .foto-heroi { position: relative; width: 100%; aspect-ratio: 16/9; max-height: 80vh; overflow: hidden; background: #1a1414; }
+  .foto-heroi::before { content: ''; position: absolute; inset: -40px; background: var(--fons) center / cover no-repeat; filter: blur(28px) brightness(0.55); }
+  .foto-heroi img { position: relative; display: block; width: 100%; height: 100%; object-fit: contain; }
+  @media (max-width: 700px) { .foto-heroi { aspect-ratio: 4/3; } }
+</style>
