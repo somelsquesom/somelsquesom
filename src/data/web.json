@@ -25,5 +25,10 @@
   "dossiersGenerals": "",
   "fotoPortada": "/uploads/fotos/portada.jpg",
   "fotoGrup": "/uploads/fotos/grup-companyia.jpg",
-  "preguntes": []
+  "preguntes": [],
+  "plaAEscena": {
+    "logo": "",
+    "text": "Obra inclosa al catàleg d'El Pla a Escena, el cicle de teatre amateur del Pla d'Urgell",
+    "enllac": "https://www.plaurgell.cat/actualitat/noticies/el-consell-comarcal-impulsa-2018el-pla-a-escena2019-un-cicle-de-teatre-amateur-per-promoure-les-arts-esceniques-de-quilometre-zero"
+  }
 }
