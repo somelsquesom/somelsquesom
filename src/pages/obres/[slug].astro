@@ -5,6 +5,7 @@ import Foto from '../../components/Foto.astro';
 import IconaBaixar from '../../components/IconaBaixar.astro';
 import Etiquetes from '../../components/Etiquetes.astro';
 import Videos from '../../components/Videos.astro';
+import PlaAEscena from '../../components/PlaAEscena.astro';
 import web from '../../data/web.json';
 import engira from '../../data/textos/engira.json';
 import arxiu from '../../data/textos/arxiu.json';
@@ -79,6 +80,7 @@ const descarregues = [
           {d.dossier && <a href={d.dossier} class="btn" download><IconaBaixar />{enGira ? t.botoDossierGira : t.botoDossierArxiu}</a>}
           {enGira && <a href="/contractacio" class="btn ghost">{t.botoData}</a>}
         </div>
+        {d.plaAEscena && <PlaAEscena />}
       </div>
     </div>
   </section>
