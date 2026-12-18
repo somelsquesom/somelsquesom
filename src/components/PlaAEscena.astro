@@ -1,0 +1,13 @@
+---
+// Segell d'El Pla a Escena (Consell Comarcal del Pla d'Urgell). Es configura a Dades de la web.
+import web from '../data/web.json';
+interface Props { petit?: boolean }
+const { petit = false } = Astro.props;
+const p = (web as any).plaAEscena ?? {};
+---
+{(p.logo || p.text) && (
+  <a href={p.enllac || undefined} target="_blank" rel="noopener" class:list={['segell', { petit }]}>
+    {p.logo ? <img src={p.logo} alt="El Pla a Escena" /> : <span class="segell-nom">El Pla a Escena</span>}
+    {p.text && <span class="segell-text">{p.text}</span>}
+  </a>
+)}
